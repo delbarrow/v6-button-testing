@@ -1,0 +1,19 @@
+{
+  "name": "v6-button-teardown-spike",
+  "private": true,
+  "type": "module",
+  "description": "DTPPCPSDK-7361: what v6 does when a button is torn down mid-payment",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:headed": "playwright test --headed --workers=1",
+    "report": "node scripts/summarize.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  },
+  "dependencies": {
+    "playwright": "^1.65.2"
+  }
+}

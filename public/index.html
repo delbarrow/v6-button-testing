@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>v6 button teardown spike</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 24px; display: grid; grid-template-columns: 360px 1fr; gap: 24px; }
+      .slot { border: 1px dashed #999; padding: 12px; min-height: 60px; margin-bottom: 12px; }
+      .slot::before { content: attr(id); display: block; font-size: 11px; color: #666; margin-bottom: 6px; }
+      #controls button { display: block; width: 100%; margin: 4px 0; text-align: left; }
+      #log { background: #111; color: #0f0; padding: 12px; font-size: 12px; height: 80vh; overflow: auto; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <div>
+      <p><b id="meta">loading…</b></p>
+      <div class="slot" id="slot-a"></div>
+      <div class="slot" id="slot-b"></div>
+      <div id="controls">
+        <button data-action="mount">Mount new element in slot A</button>
+        <button data-action="remove">Remove current element</button>
+        <button data-action="move">Move current element to slot B</button>
+        <button data-action="cancel">session.cancel() on last-started session</button>
+        <button data-action="destroy">session.destroy() on last-started session</button>
+        <button data-action="resolveOrder">Resolve deferred order</button>
+        <button data-action="rejectOrder">Reject deferred order (→ onError)</button>
+        <button data-action="snapshot">Log DOM snapshot</button>
+      </div>
+      <p style="font-size:12px">
+        Query params: <code>method=paypal|paylater|venmo|card</code>,
+        <code>order=server|deferred</code>, <code>pm=auto|popup|modal</code>
+      </p>
+    </div>
+    <pre id="log"></pre>
+    <script type="module" src="/harness.js"></script>
+  </body>
+</html>
